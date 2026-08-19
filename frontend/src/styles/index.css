@@ -1,0 +1,496 @@
+/* ---------------------------------------------------------------------
+   Design tokens
+   Palette: clinical, precise, low-saturation base with one deliberate
+   accent blue. Status colors (severity/risk/priority) are the only place
+   saturation is allowed to run higher, because in a QMS tool that color
+   is signal, not decoration - a reviewer scans for red before anything else.
+--------------------------------------------------------------------- */
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #fafbfc;
+  --color-border: #e2e5eb;
+  --color-border-strong: #cbd2dc;
+
+  --color-text-primary: #1a2233;
+  --color-text-secondary: #667085;
+  --color-text-tertiary: #98a2b3;
+
+  --color-primary: #2f5ce0;
+  --color-primary-hover: #2748b8;
+  --color-primary-soft: #eaf0fe;
+
+  --color-critical: #d92d20;
+  --color-critical-soft: #fef3f2;
+  --color-major: #f79009;
+  --color-major-soft: #fffaeb;
+  --color-minor: #12b76a;
+  --color-minor-soft: #ecfdf3;
+  --color-neutral-soft: #f2f4f7;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--color-primary-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   App shell
+--------------------------------------------------------------------- */
+.app-shell {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.app-header {
+  max-width: 1240px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.app-header__title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+
+.app-header__subtitle {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.app-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel__header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel__title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.panel__subtitle {
+  font-size: 12.5px;
+  color: var(--color-text-tertiary);
+  margin: 2px 0 0;
+}
+
+.panel__body {
+  padding: 22px;
+}
+
+/* ---------------------------------------------------------------------
+   Badges
+--------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge--pending { background: var(--color-major-soft); color: var(--color-major); }
+.badge--critical { background: var(--color-critical-soft); color: var(--color-critical); }
+.badge--major { background: var(--color-major-soft); color: var(--color-major); }
+.badge--minor { background: var(--color-minor-soft); color: var(--color-minor); }
+.badge--info { background: var(--color-primary-soft); color: var(--color-primary); }
+.badge--neutral { background: var(--color-neutral-soft); color: var(--color-text-secondary); }
+
+/* ---------------------------------------------------------------------
+   Form
+--------------------------------------------------------------------- */
+.form-section {
+  margin-bottom: 22px;
+}
+
+.form-section:last-child {
+  margin-bottom: 0;
+}
+
+.form-section__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+/* AI confidence indicator: left border hue communicates how sure the
+   extraction was about this specific field - this is the one place we
+   let the interface visibly "show its work". */
+.form-field[data-confidence="high"] input,
+.form-field[data-confidence="high"] textarea { border-left-color: var(--color-minor); }
+.form-field[data-confidence="medium"] input,
+.form-field[data-confidence="medium"] textarea { border-left-color: var(--color-major); }
+.form-field[data-confidence="low"] input,
+.form-field[data-confidence="low"] textarea { border-left-color: var(--color-critical); }
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.btn {
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--color-primary-hover); }
+.btn--primary:disabled { background: var(--color-text-tertiary); cursor: not-allowed; }
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+.btn--ghost:hover { background: var(--color-surface-sunken); }
+
+/* ---------------------------------------------------------------------
+   AI Intake Assistant panel
+--------------------------------------------------------------------- */
+.dropzone {
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 26px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.dropzone:hover, .dropzone--active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.dropzone__hint {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+.dropzone input[type="file"] { display: none; }
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+.divider-or::before, .divider-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.paste-textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+.paste-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.format-hint {
+  font-size: 11.5px;
+  color: var(--color-minor);
+  background: var(--color-minor-soft);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  margin-top: 10px;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--color-neutral-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.extraction-status {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.ai-insight-card {
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ai-insight-card__label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 6px;
+}
+.ai-insight-card + .ai-insight-card { margin-top: 10px; }
+
+.risk-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.risk-meter__track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-neutral-soft);
+  overflow: hidden;
+}
+.risk-meter__fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------------
+   Chat panel
+--------------------------------------------------------------------- */
+.chat-panel {
+  margin-top: 18px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 4px;
+}
+
+.chat-bubble {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  max-width: 92%;
+}
+.chat-bubble--assistant {
+  background: var(--color-primary-soft);
+  color: var(--color-text-primary);
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+}
+.chat-bubble--user {
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+}
+
+.chat-empty {
+  font-size: 12.5px;
+  color: var(--color-text-tertiary);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+.chat-input-row input {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.chat-input-row input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+.chat-send {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chat-send:disabled {
+  background: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+.chat-disclaimer {
+  font-size: 10.5px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* small pulse used once, on the BETA tag - restrained, not scattered */
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
